@@ -1,0 +1,435 @@
+/* assets/css/auth.css - Futuristic Dual-Background Maroon & Dark Gold Auth (Dark & Light Mode) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;800&display=swap');
+
+:root {
+    /* Dark Mode Variables (Default) */
+    --bg-base: #080204;
+    --card-bg: rgba(18, 6, 10, 0.80);
+    --pill-bg: rgba(18, 6, 10, 0.82);
+    --maroon-primary: #881337;
+    --maroon-glow: #be123c;
+    --gold-dark: #b48a3e;
+    --gold-bright: #d4af37;
+    --text-main: #f8fafc;
+    --text-muted: #b89ea6;
+    --border-gold: rgba(212, 175, 55, 0.35);
+    --input-bg: rgba(9, 2, 5, 0.78);
+    --input-border: rgba(136, 19, 55, 0.55);
+    --placeholder-color: #6b4c56;
+    --grid-line: rgba(212, 175, 55, 0.04);
+    --card-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 35px rgba(136, 19, 55, 0.3);
+    --brand-gradient: linear-gradient(135deg, #fff3c4 0%, #d4af37 48%, #f43f5e 100%);
+    --danger-bg: rgba(153, 27, 27, 0.32);
+    --danger-text: #fca5a5;
+}
+
+/* ==========================================================================
+   HR2U AUTH LIGHT MODE (Porcelain Glass, Deep Burgundy & Burnished Gold)
+   ========================================================================== */
+body.light-mode {
+    --bg-base: #f2ebed;
+    --card-bg: rgba(255, 255, 255, 0.90);
+    --pill-bg: rgba(255, 255, 255, 0.92);
+    --maroon-primary: #7a0f30;
+    --maroon-glow: #a61441;
+    --gold-dark: #784e10;
+    --gold-bright: #946214;
+    --text-main: #18060c;
+    --text-muted: #4a323a;
+    --border-gold: rgba(133, 88, 20, 0.38);
+    --input-bg: #fcf9fa;
+    --input-border: rgba(122, 15, 48, 0.25);
+    --placeholder-color: #8a6d76;
+    --grid-line: rgba(122, 15, 48, 0.045);
+    --card-shadow: 0 22px 50px rgba(45, 5, 18, 0.14), 0 0 25px rgba(133, 88, 20, 0.12);
+    --brand-gradient: linear-gradient(135deg, #590a22 0%, #99133d 50%, #946214 100%);
+    --danger-bg: #fee2e2;
+    --danger-text: #7f1d1d;
+}
+
+body.light-mode.emp-bg {
+    background-image:
+        linear-gradient(135deg, rgba(248, 242, 244, 0.80) 0%, rgba(238, 218, 225, 0.70) 50%, rgba(247, 241, 234, 0.82) 100%),
+        url('../images/emp_bg.jpg'),
+        url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80');
+}
+
+body.light-mode.admin-bg {
+    background-image:
+        linear-gradient(135deg, rgba(247, 241, 234, 0.82) 0%, rgba(238, 216, 224, 0.72) 50%, rgba(248, 242, 244, 0.84) 100%),
+        url('../images/admin_bg.jpg'),
+        url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80');
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-base);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: var(--text-main);
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+    transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* Dark Mode Background Overlays */
+body.emp-bg {
+    background-image:
+        linear-gradient(135deg, rgba(12, 3, 6, 0.82) 0%, rgba(76, 5, 25, 0.68) 50%, rgba(8, 2, 4, 0.88) 100%),
+        url('../images/emp_bg.jpg'),
+        url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80');
+}
+
+body.admin-bg {
+    background-image:
+        linear-gradient(135deg, rgba(8, 2, 4, 0.88) 0%, rgba(55, 4, 18, 0.74) 50%, rgba(25, 16, 5, 0.85) 100%),
+        url('../images/admin_bg.jpg'),
+        url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80');
+}
+
+/* Light Mode Luminous Background Overlays */
+body.light-mode.emp-bg {
+    background-image:
+        linear-gradient(135deg, rgba(253, 246, 248, 0.84) 0%, rgba(246, 224, 231, 0.76) 50%, rgba(252, 244, 232, 0.86) 100%),
+        url('../images/emp_bg.jpg'),
+        url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80');
+}
+
+body.light-mode.admin-bg {
+    background-image:
+        linear-gradient(135deg, rgba(252, 245, 235, 0.86) 0%, rgba(245, 222, 229, 0.78) 50%, rgba(253, 248, 249, 0.88) 100%),
+        url('../images/admin_bg.jpg'),
+        url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80');
+}
+
+/* Futuristic Grid Overlay */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Top-Right HUD Controls (Theme Toggle + Portal Switcher) */
+.hud-controls {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hud-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 14px;
+    background: var(--pill-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-gold);
+    border-radius: 999px;
+    color: var(--gold-bright);
+    text-decoration: none;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.hud-pill.icon-only {
+    width: 36px;
+    padding: 0;
+    font-size: 1.1rem;
+}
+
+.hud-pill:hover {
+    background: var(--maroon-primary);
+    color: #ffffff;
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 16px rgba(180, 131, 39, 0.35);
+}
+
+/* Futuristic Glass HUD Card */
+.auth-card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 420px;
+    background: var(--card-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border-gold);
+    border-radius: 16px;
+    box-shadow: var(--card-shadow);
+    padding: 40px 34px;
+    transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Cyber Corner Brackets */
+.auth-card::before,
+.auth-card::after {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-color: var(--gold-bright);
+    border-style: solid;
+    pointer-events: none;
+}
+
+.auth-card::before {
+    top: -1px;
+    left: -1px;
+    border-width: 2px 0 0 2px;
+    border-top-left-radius: 16px;
+}
+
+.auth-card::after {
+    bottom: -1px;
+    right: -1px;
+    border-width: 0 2px 2px 0;
+    border-bottom-right-radius: 16px;
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.role-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--gold-bright);
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid var(--border-gold);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+}
+
+.auth-header .brand {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.95rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    background: var(--brand-gradient);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+}
+
+.auth-header p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+}
+
+.alert {
+    padding: 11px 14px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.alert-danger {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    border: 1px solid rgba(220, 38, 38, 0.35);
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 7px;
+    color: var(--gold-dark);
+}
+
+.input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrap i {
+    position: absolute;
+    left: 13px;
+    font-size: 1.1rem;
+    color: var(--gold-dark);
+    pointer-events: none;
+}
+
+.form-control {
+    width: 100%;
+    padding: 11px 14px 11px 40px;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    color: var(--text-main);
+    font-size: 0.92rem;
+    transition: all 0.25s ease;
+}
+
+.form-control::placeholder {
+    color: var(--placeholder-color);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 0 3px rgba(180, 131, 39, 0.18);
+}
+
+.btn-submit {
+    width: auto;
+    min-width: 210px;
+    padding: 10px 22px;
+    margin: 14px auto 0;
+    background: linear-gradient(135deg, var(--maroon-primary) 0%, #4c0519 100%);
+    color: #f3e5ab;
+    border: 1px solid var(--gold-dark);
+    border-radius: 9px;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.22s ease;
+}
+
+.btn-submit:hover {
+    transform: translateY(-1px);
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-gold);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.auth-footer a {
+    color: var(--gold-bright);
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.2s;
+}
+
+.auth-footer a:hover {
+    color: var(--maroon-glow);
+}
+
+/* ==========================================================================
+   HR2U EMPLOYEE LOGIN THEME (SAPPHIRE & PLATINUM BLUE - MATCHES EMP PORTAL)
+   ========================================================================== */
+body.emp-theme {
+    --bg-base: #040812;
+    --card-bg: rgba(11, 20, 38, 0.88);
+    --pill-bg: rgba(11, 20, 38, 0.90);
+    --maroon-primary: #1d4ed8;
+    --maroon-glow: #3b82f6;
+    --gold-dark: #0284c7;
+    --gold-bright: #38bdf8;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border-gold: rgba(56, 189, 248, 0.38);
+    --input-bg: #060c1a;
+    --input-border: rgba(59, 130, 246, 0.30);
+    --placeholder-color: #64748b;
+    --grid-line: rgba(56, 189, 248, 0.05);
+    --card-shadow: 0 24px 55px rgba(0, 0, 0, 0.65), 0 0 32px rgba(29, 78, 216, 0.25);
+    --brand-gradient: linear-gradient(135deg, #38bdf8 0%, #3b82f6 50%, #93c5fd 100%);
+}
+
+body.emp-theme.emp-bg {
+    background-image:
+        linear-gradient(135deg, rgba(4, 8, 18, 0.88) 0%, rgba(12, 30, 61, 0.78) 50%, rgba(4, 8, 18, 0.92) 100%),
+        url('../images/emp_bg.jpg'),
+        url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80');
+}
+
+body.emp-theme .btn-submit {
+    background: linear-gradient(135deg, #1d4ed8 0%, #172554 100%);
+    color: #ffffff;
+    border: 1px solid #38bdf8;
+}
+
+body.emp-theme .btn-submit:hover {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    box-shadow: 0 0 22px rgba(56, 189, 248, 0.45);
+}
+
+/* Employee Login Light Mode (Matches emp_style.css Light Mode) */
+body.emp-theme.light-mode {
+    --bg-base: #eef3f9;
+    --card-bg: rgba(255, 255, 255, 0.92);
+    --pill-bg: rgba(255, 255, 255, 0.94);
+    --maroon-primary: #1e40af;
+    --maroon-glow: #2563eb;
+    --gold-dark: #0284c7;
+    --gold-bright: #0284c7;
+    --text-main: #0b1528;
+    --text-muted: #475569;
+    --border-gold: rgba(2, 132, 199, 0.34);
+    --input-bg: #f8fafd;
+    --input-border: rgba(30, 64, 175, 0.22);
+    --placeholder-color: #94a3b8;
+    --grid-line: rgba(30, 64, 175, 0.045);
+    --card-shadow: 0 22px 50px rgba(15, 35, 71, 0.14), 0 0 25px rgba(2, 132, 199, 0.10);
+    --brand-gradient: linear-gradient(135deg, #0f2347 0%, #1e40af 50%, #0284c7 100%);
+}
+
+body.emp-theme.light-mode.emp-bg {
+    background-image:
+        linear-gradient(135deg, rgba(238, 243, 249, 0.84) 0%, rgba(219, 234, 254, 0.74) 50%, rgba(238, 243, 249, 0.86) 100%),
+        url('../images/emp_bg.jpg'),
+        url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80');
+}
